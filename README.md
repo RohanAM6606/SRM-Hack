@@ -1,4 +1,5 @@
-# SRM HACKATHON EVAL ENGINE
+# SRM HACKATHON EVENT MANAGEMENT PLATFORM
+
 
 **Backend:** Node.js, Express, TypeScript  
 **Database:** PostgreSQL  
