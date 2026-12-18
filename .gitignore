@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+.env
+uploads/*
+!uploads/.gitkeep
+data/submissions.json
+data/platform.json
+data/private/*
+!data/private/.gitkeep
+*.log
+.DS_Store

@@ -1,0 +1,20 @@
+[
+  {
+    "email": "testuser@example.com",
+    "displayName": "Test User",
+    "teamName": "Hack Squad",
+    "passwordSalt": "647ed04c8afb9b7be1a113a178be9297",
+    "passwordHash": "c7f18bb841835af2127a5e25f2699bea0260f10f149661d9384fd6ebffb618b83740fbab8daab5118dc4990bc184083afdc26993b24dc83f468aac59b2f60a7b",
+    "id": "759c0d99-fb67-4fde-8381-732c5f0cca47",
+    "createdAt": "2026-11-05T08:37:53.330Z"
+  },
+  {
+    "email": "test@gmail.com",
+    "displayName": "TEST123",
+    "teamName": "TEST",
+    "passwordSalt": "4c4e71b807ca317d6795de34b36fd68f",
+    "passwordHash": "3ca9e14ff6b34203ee21dd93ca5093ffd22a51e78036628f90fa75677b8f58f20cf7ae54d886b203406a9e49cbddcfa901aaaea53be92a9c58a3e446cbc9bd0a",
+    "id": "9b06fe87-127d-4b80-880e-8edb88806105",
+    "createdAt": "2026-11-05T08:46:04.027Z"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "results",
+    "meta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "customerId",
+          "totalTransactionValue",
+          "completedTransactionCount"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "customerId": {
+            "type": "string"
+          },
+          "totalTransactionValue": {
+            "type": "number"
+          },
+          "completedTransactionCount": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "minTotal",
+        "resultCount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "minTotal": {
+          "type": "number",
+          "minimum": 0
+        },
+        "resultCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

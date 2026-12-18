@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>API Arena — Organizer Console</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/arena.css">
+</head>
+<body class="admin-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/admin.html"><span class="brand-mark admin-brand-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path d="M10 19 25 10v17h14V10l15 9v26l-15 9V37H25v17l-15-9z"/></svg></span><span>SRM <b>HACKATHON</b><small>ORGANIZER CONSOLE</small></span></a>
+      <div class="nav-label">ADMINISTRATION</div>
+      <nav class="admin-navigation" aria-label="Organizer dashboard">
+        <a class="nav-item active" href="#overview" data-section="overview"><span>◈</span> Overview</a>
+        <a class="nav-item" href="#submissions" data-section="submissions"><span>▤</span> Submissions <small id="reviewNavCount" class="nav-count">0</small></a>
+        <a class="nav-item" href="#participants" data-section="participants"><span>◎</span> Participants</a>
+        <a class="nav-item" href="#levels" data-section="levels"><span>◇</span> Challenge access</a>
+        <a class="nav-item" href="#levels-manager" data-section="levels-manager"><span>✦</span> Levels</a>
+        <a class="nav-item" href="#leaderboard" data-section="leaderboard"><span>▥</span> Leaderboard</a>
+        <a class="nav-item" href="#event-controls" data-section="event-controls"><span>◉</span> Event controls</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="event-live"><span class="pulse"></span><div><b>SRM HACKATHON</b><small>Organizer workspace</small></div></div>
+        <div class="profile organizer-profile">
+          <div class="avatar" id="organizer-avatar">OR</div>
+          <div class="organizer-profile-details">
+            <b id="organizer-name">Organizer</b>
+            <small><span class="organizer-profile-label">Designation</span><strong id="organizer-designation">Organizer</strong></small>
+            <small><span class="organizer-profile-label">Email</span><strong id="organizer-email"></strong></small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Organizer <span>/</span> <b>Dashboard</b></div>
+        <div class="top-actions"><button class="btn ghost" id="navBack" type="button">← Back</button><a class="btn ghost" id="navHome" href="/">⌂ Home</a><span id="lastUpdated" class="last-updated">Not refreshed yet</span><span class="status-pill admin-pill"><i></i> ORGANIZER</span><button class="btn ghost" id="refreshDashboard" type="button">Refresh</button><button class="btn ghost" id="logout" type="button">Sign out</button></div>
+      </header>
+
+      <section class="view active" id="overview">
+        <div id="welcomeBack" class="welcome-back" aria-live="polite" hidden>
+          <div class="welcome-back-title">WELCOME BACK <strong id="welcomeBackName"></strong></div>
+          <div class="welcome-back-designation"><span>DESIGNATION</span><strong id="welcomeBackDesignation"></strong></div>
+        </div>
+        <div class="page-title admin-title">
+          <div class="eyebrow">EVENT MANAGEMENT</div>
+          <h1>Event command center</h1>
+          <p>Run the competition live: monitor standings, manage access and control the submission window.</p>
+        </div>
+
+        <div id="adminMessage" class="form-message admin-global-message" role="status" aria-live="polite"></div>
+
+        <div class="stats-grid admin-stats" aria-live="polite">
+          <article class="stat-card stat-card-action" data-dashboard-filter="all" tabindex="0" role="button" aria-label="Show all submissions"><div class="stat-label">Total submissions</div><div class="stat-value" id="statAll">—</div><div class="stat-note">View all submissions →</div></article>
+          <article class="stat-card stat-card-action" data-dashboard-filter="evaluated" tabindex="0" role="button" aria-label="Show evaluated submissions"><div class="stat-label">Evaluated</div><div class="stat-value" id="statEval">—</div><div class="stat-note">Scores published →</div></article>
+          <article class="stat-card stat-card-action" data-dashboard-filter="needs_review" tabindex="0" role="button" aria-label="Review pending submissions"><div class="stat-label">Needs review</div><div class="stat-value" id="statReview">—</div><div class="stat-note">Open review queue →</div></article>
+          <article class="stat-card stat-card-action" data-dashboard-filter="rejected" tabindex="0" role="button" aria-label="Show rejected submissions"><div class="stat-label">Rejected</div><div class="stat-value" id="statRejected">—</div><div class="stat-note">View rejected →</div></article>
+          <article class="stat-card stat-card-action" data-dashboard-filter="participants" tabindex="0" role="button" aria-label="Manage participants"><div class="stat-label">Participants</div><div class="stat-value" id="statTeams">—</div><div class="stat-note">Manage participant access →</div></article>
+        </div>
+
+        <section class="panel admin-section quick-actions-panel">
+          <div class="panel-heading"><div><div class="eyebrow">QUICK ACTIONS</div><h3>Manage your event</h3></div></div>
+          <div class="admin-quick-actions">
+            <button type="button" class="quick-action" data-jump="submissions" data-status="needs_review"><span>▤</span><b>Review queue</b><small>Open pending submissions</small></button>
+            <button type="button" class="quick-action" data-jump="participants"><span>◎</span><b>Participants</b><small>Search or manage access</small></button>
+            <button type="button" class="quick-action" data-jump="levels"><span>◇</span><b>Challenge levels</b><small>Lock or unlock challenges</small></button>
+            <button type="button" class="quick-action" data-jump="leaderboard"><span>▥</span><b>Leaderboard</b><small>View published scores</small></button>
+          </div>
+        </section>
+
+        <section class="panel admin-section event-control-panel" id="event-controls">
+          <div class="panel-heading">
+            <div><div class="eyebrow">LIVE EVENT CONTROL</div><h3>Submission window</h3></div>
+            <span id="freezeBadge" class="tag">LOADING</span>
+          </div>
+          <div class="freeze-control">
+            <div><b id="freezeTitle">Checking event status…</b><p id="freezeDescription">Submission controls are being loaded.</p></div>
+            <button class="btn danger-btn" id="freezeToggle" type="button" disabled>Loading…</button>
+          </div>
+        </section>
+
+        <section class="panel admin-section" id="leaderboard">
+          <div class="panel-heading">
+            <div><div class="eyebrow">LIVE STANDINGS</div><h3>Competition leaderboard</h3></div>
+            <button class="text-btn" id="refreshLeaderboard" type="button">Refresh ↻</button>
+          </div>
+          <div class="table-wrap admin-leaderboard-wrap"><table><thead><tr><th>RANK</th><th>TEAM</th><th>LEVEL</th><th>SCORE</th></tr></thead><tbody id="adminLeaderboard"></tbody></table></div>
+        </section>
+
+        <section class="panel admin-section" id="levels">
+          <div class="panel-heading">
+            <div><div class="eyebrow">CHALLENGE ACCESS</div><h3>Level controls</h3></div>
+            <button class="text-btn" id="refresh" type="button">Refresh dashboard ↻</button>
+          </div>
+          <p class="admin-help">Unlock levels when participants are ready. Level 1 remains available as the starting challenge.</p>
+          <div id="levelControls" class="level-list admin-level-list">Loading level controls…</div>
+        </section>
+
+        <section class="panel admin-section level-studio-panel" id="levels-manager">
+          <div class="panel-heading">
+            <div><div class="eyebrow">LEVEL STUDIO</div><h3>Levels &amp; Questions</h3></div>
+            <span id="editLevelStatusBadge" class="tag">LEVEL 03</span>
+          </div>
+          <p class="admin-help">Select any level to customize its question, submission format, difficulty, and dataset. Changes go live immediately for participants.</p>
+          <div id="levelStudioTabs" class="level-studio-tabs" role="tablist" aria-label="Select level to edit"></div>
+          <div class="level-studio-card">
+            <div class="level-studio-grid">
+              <label class="level-studio-field"><span>Submission format</span>
+                <select id="editLevelType">
+                  <option value="api">API URL (HTTPS endpoint)</option>
+                  <option value="json">JSON file (.json)</option>
+                  <option value="sql">SQL file (.sql)</option>
+                  <option value="code">Code file / archive (.cpp/.zip/.tar/.gz)</option>
+                  <option value="integrated">Integrated bundle (.json/.zip/.tar/.gz)</option>
+                </select>
+              </label>
+              <label class="level-studio-field"><span>Difficulty</span><input id="editLevelDifficulty" type="text" maxlength="60" placeholder="e.g., Warm-up, Medium, Hard"></label>
+              <label class="level-studio-field"><span>Unlock score (0–100)</span><input id="editLevelUnlockScore" type="number" min="0" max="100" step="1"></label>
+            </div>
+            <div class="level-studio-grid level-studio-grid-2">
+              <label class="level-studio-field"><span>Title</span><input id="editLevelTitle" type="text" maxlength="120" placeholder="Challenge title"></label>
+              <label class="level-studio-field"><span>Short description</span><input id="editLevelDescription" type="text" maxlength="500" placeholder="One-line summary shown on cards"></label>
+            </div>
+            <label class="level-studio-field"><span>Question / Problem statement</span><textarea id="editLevelBriefing" rows="6" maxlength="8000" placeholder="Paste the full problem statement, constraints, and sample input/output..."></textarea></label>
+            <div class="level-studio-grid level-studio-grid-2">
+              <label class="level-studio-field"><span>Deliverable / Output format</span><input id="editLevelDeliverable" type="text" maxlength="500" placeholder="Expected deliverable"></label>
+              <label class="level-studio-field"><span>Dataset / Input</span><input id="editLevelDataset" type="text" maxlength="300" placeholder="Input dataset or constraints"></label>
+            </div>
+            <div class="level-studio-actions">
+              <button class="btn ghost" id="toggleEditLevelLock" type="button">Unlock level</button>
+              <button class="btn primary" id="saveLevelConfig" type="button">Save level changes</button>
+            </div>
+          </div>
+          <div class="level-studio-card level-testcases-card">
+            <div class="panel-heading" style="margin-bottom:0">
+              <div><div class="eyebrow">C++ AUTO-EVALUATION TEST CASES</div><h4 style="margin:.25rem 0 0">Input &amp; expected output for selected level</h4></div>
+              <button class="btn ghost" id="addTestCaseBtn" type="button">+ Add test case</button>
+            </div>
+            <div id="levelTestCasesList" class="testcases-list"></div>
+            <div class="level-studio-actions">
+              <button class="btn primary" id="saveLevelTestCases" type="button">Save test cases</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel admin-section" id="participants">
+          <div class="panel-heading">
+            <div><div class="eyebrow">PARTICIPANT ACCESS</div><h3>Registered participants</h3></div>
+            <span id="participantCount" class="tag">0 PARTICIPANTS</span>
+          </div>
+          <div class="admin-filters">
+            <label class="sr-only" for="participantSearch">Search participants</label>
+            <input id="participantSearch" type="search" placeholder="Search name, team or email">
+          </div>
+          <div id="adminParticipants" class="admin-participants empty-state">Loading teams…</div>
+        </section>
+
+        <section class="panel admin-section" id="submissions">
+          <div class="panel-heading">
+            <div><div class="eyebrow">INCOMING WORK</div><h3>Submission review</h3></div>
+            <span id="submissionCount" class="tag">NOT CONNECTED</span>
+          </div>
+          <div class="admin-filters">
+            <label class="sr-only" for="submissionSearch">Search submissions</label>
+            <input id="submissionSearch" type="search" placeholder="Search team, level, URL or file">
+            <label class="sr-only" for="levelFilter">Filter by challenge level</label>
+            <select id="levelFilter"><option value="all">All levels</option></select>
+            <label class="sr-only" for="statusFilter">Filter by status</label>
+            <select id="statusFilter">
+              <option value="all">All statuses</option>
+              <option value="needs_review">Needs review</option>
+              <option value="evaluated">Evaluated</option>
+              <option value="rejected">Rejected</option>
+              <option value="received">Received</option>
+            </select>
+            <button id="clearSubmissionFilters" class="btn ghost" type="button">Clear filters</button>
+            <button id="exportSubmissions" class="btn ghost" type="button">Export CSV</button>
+          </div>
+          <div id="adminSubmissions" class="admin-submissions empty-state" aria-live="polite">Loading submissions…</div>
+        </section>
+
+        <footer><span>SRM HACKATHON <b>·</b> Organizer tools</span><span>Competition state is stored in PostgreSQL.</span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>

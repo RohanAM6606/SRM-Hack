@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "customerId": "EXAMPLE-01",
+      "totalTransactionValue": 12345.67,
+      "completedTransactionCount": 4
+    }
+  ],
+  "meta": {
+    "minTotal": 10000,
+    "resultCount": 1
+  }
+}

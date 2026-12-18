@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>SRM Hackathon — Participant Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/arena.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">A</span><span>SRM <b>HACKATHON</b><small>API ARENA · 2026</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span>◈</span> Overview</button>
+      <button class="nav-item" data-view="levels"><span>▤</span> Challenge levels</button>
+      <button class="nav-item" data-view="submit"><span>⇧</span> Submit an API</button>
+      <button class="nav-item" data-view="leaderboard"><span>↗</span> Leaderboard</button>
+      <div class="sidebar-bottom">
+        <div class="event-live"><span class="pulse"></span><div><b>SRM HACKATHON 2026</b><small>Participant workspace</small></div></div>
+        <div class="profile"><div class="avatar" id="participant-avatar">SR</div><div><b id="participant-profile-name">Your team</b><small id="participant-profile-email">Signed in participant</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+        <div class="top-actions"><button class="btn ghost" id="navBack" type="button">← Back</button><a class="btn ghost" id="navHome" href="/">⌂ Home</a><span class="status-pill"><i></i> PARTICIPANT</span><button class="btn ghost dashboard-logout" id="logout" type="button">Sign out</button></div>
+      </header>
+      <div id="submissionFreezeBanner" class="submission-freeze-banner" hidden role="status">Submissions are temporarily paused by the organizers.</div>
+
+      <section class="view active" id="view-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="spark">✦</span> DATASET-DRIVEN API COMPETITION</div>
+            <h1>Build APIs.<br><em>Beat the tests.</em></h1>
+            <p>Solve API, SQL, data analytics and algorithm challenges. Submit your work, receive automated checks, and climb the leaderboard.</p>
+            <div class="hero-actions"><button class="btn primary" data-go="levels">Explore challenges <span>→</span></button><button class="btn ghost" data-go="submit">Submit your API</button></div>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="core"><span>API</span><small>ARENA</small></div>
+            <div class="float-card card-json"><span class="mini-dot cyan"></span><b>JSON</b><small>DATASET</small></div>
+            <div class="float-card card-test"><span class="mini-dot purple"></span><b>TESTS</b><small>98.4% PASS</small></div>
+            <div class="float-card card-latency"><span class="mini-dot green"></span><b>24ms</b><small>LATENCY</small></div>
+            <div class="art-line line-a"></div><div class="art-line line-b"></div>
+          </div>
+          <div class="hero-foot"><span><b>05</b> LEVELS</span><span><b>04</b> SUBMISSION TYPES</span><span><b>01</b> SHARED DATASET CONTRACT</span></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR MISSION</div><h2>From first endpoint to final gauntlet</h2></div><button class="text-btn" data-go="levels">View all levels →</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon cyan-bg">⇧</div><div class="stat-label">Your submissions</div><div class="stat-value" id="participant-submissions">0</div><div class="stat-note">Attempts from your account</div></article>
+          <article class="stat-card"><div class="stat-icon purple-bg">◎</div><div class="stat-label">Best total score</div><div class="stat-value" id="participant-score">— <small>points</small></div><div class="stat-note">From evaluated levels</div></article>
+          <article class="stat-card"><div class="stat-icon green-bg">↗</div><div class="stat-label">Leaderboard rank</div><div class="stat-value" id="participant-rank">—</div><div class="stat-note">Based on evaluated submissions</div></article>
+        </div>
+
+        <div class="section-heading compact"><div><div class="eyebrow">PROGRESSION PATH</div><h2>Choose your next level</h2></div></div>
+        <div class="level-grid" id="overview-levels"></div>
+        <div class="section-heading compact"><div><div class="eyebrow">CHALLENGE MATERIALS</div><h2>Download challenge resources</h2></div></div>
+        <div class="stats-grid">
+          <article class="panel"><h3>Level 1 · API + MySQL</h3><p>Problem statement, schema, seed SQL, CSV data and endpoint contract.</p><p><a href="/resources/level1/PROBLEM_STATEMENT.md">Problem statement</a> · <a href="/resources/level1/schema.sql">Schema</a> · <a href="/resources/level1/seed-data.sql">Seed data</a></p><p><a href="/resources/level1/customers.csv">Customers CSV</a> · <a href="/resources/level1/transactions.csv">Transactions CSV</a></p><a href="/resources/level1/API_SPECIFICATION.md">API specification</a></article>
+          <article class="panel"><h3>Level 3 · JSON Analytics</h3><p>Analyze transaction data and submit a JSON result matching the contract.</p><p><a href="/resources/level3/PROBLEM_STATEMENT.md">Problem statement</a> · <a href="/resources/level3/schema.json">JSON Schema</a> · <a href="/resources/level3/sample-submission.json">Sample JSON</a></p></article>
+        </div>
+        <div class="bottom-grid">
+          <article class="panel dataset-panel"><div class="panel-heading"><div><div class="eyebrow">START HERE</div><h3>Level 01 dataset</h3></div><span class="tag open-tag">PUBLIC</span></div><p>Download the Customer Spend Insights problem, MySQL schema, seed data and transaction datasets.</p><div class="file-row"><div class="file-icon">{ }</div><div><b>Level 1 challenge resources</b><small>MySQL · CSV · API specification</small></div><a class="download-link" href="/resources/level1/PROBLEM_STATEMENT.md" download>Problem ↓</a></div><div class="code-preview"><span class="code-muted">// Level 1 resources</span><br><a href="/resources/level1/schema.sql">schema.sql</a><br><a href="/resources/level1/seed-data.sql">seed-data.sql</a><br><a href="/resources/level1/API_SPECIFICATION.md">API specification</a></div></article>
+          <article class="panel leaderboard-panel"><div class="panel-heading"><div><div class="eyebrow">LIVE RANKINGS</div><h3>Top teams</h3></div><button class="text-btn" data-go="leaderboard">Full board →</button></div><div id="mini-leaderboard" class="mini-leaderboard"></div><div class="demo-note" id="leaderboard-note">Rankings update when organizers publish evaluated scores.</div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-levels">
+        <div class="page-title"><div class="eyebrow">CHALLENGE TRACK</div><h1>Five levels. One API Arena.</h1><p>Each level introduces new data problems. Master the contract, pass the tests, and unlock the next stage.</p></div>
+        <div class="level-list" id="all-levels"></div>
+      </section>
+
+      <section class="view" id="view-submit">
+        <div class="page-title"><div class="eyebrow">SUBMISSION WORKSPACE</div><h1>Put your API to the test.</h1><p>Review the challenge question below and submit your solution.</p></div>
+        <div id="active-challenge-question" class="panel active-challenge-question" aria-live="polite"></div>
+        <div class="submit-layout">
+          <form class="panel submit-form" id="submission-form" enctype="multipart/form-data">
+<div class="panel-heading"><div><div class="eyebrow">NEW ATTEMPT</div><h3>Submission details</h3></div><span class="tag">LIVE MVP</span></div>
+<label for="teamName">Registered team</label><input id="teamName" name="teamName" readonly required minlength="2" maxlength="50">
+<label for="levelId">Challenge level</label><select id="levelId" name="levelId" required></select>
+<label>Submission type</label><div class="mode-switch">
+<label class="mode-option selected"><input type="radio" name="mode" value="url" checked><span class="mode-icon">↗</span><b>API URL</b><small>HTTPS endpoint</small></label>
+<label class="mode-option"><input type="radio" name="mode" value="json"><span class="mode-icon">{ }</span><b>JSON</b><small>Structured result</small></label>
+<label class="mode-option"><input type="radio" name="mode" value="sql"><span class="mode-icon">SQL</span><b>SQL file</b><small>Query solution</small></label>
+<label class="mode-option"><input type="radio" name="mode" value="code"><span class="mode-icon">&lt;/&gt;</span><b>Source code</b><small>.cpp / ZIP / TAR</small></label>
+<label class="mode-option"><input type="radio" name="mode" value="integrated"><span class="mode-icon">★</span><b>Final bundle</b><small>Integrated ZIP</small></label></div>
+<div id="url-field"><label for="targetUrl">API base URL</label><input id="targetUrl" name="targetUrl" type="url" placeholder="https://your-api.example.com"><small class="field-help">HTTPS only. URL is stored but not contacted by this build.</small></div>
+<div id="artifact-field" hidden><label for="artifact">Submission file</label><input id="artifact" name="artifact" type="file"><small class="field-help" id="artifact-help">Choose the required challenge artifact.</small></div>
+<div class="notice"><b>Evaluation status</b><span>Level 3 JSON is evaluated deterministically. API, SQL and source-code submissions are stored for organizer review and are not executed.</span></div>
+<button class="btn primary full" type="submit">Submit attempt <span>→</span></button><div id="submit-message" class="form-message" aria-live="polite"></div>
+</form>
+          <aside class="panel side-guide"><div class="eyebrow">BEFORE YOU SUBMIT</div><h3>Submission checklist</h3><ul><li>Implement the endpoint paths specified in your level.</li><li>Return JSON using the documented field names and data types.</li><li>Handle empty results and invalid parameters.</li><li>Keep secrets and credentials out of source archives.</li></ul><div class="guide-divider"></div><div class="eyebrow">SCORING MODEL</div><div class="score-row"><span>Correctness</span><b>50 pts</b></div><div class="score-bar"><i style="width:50%"></i></div><div class="score-row"><span>Edge cases</span><b>20 pts</b></div><div class="score-bar"><i style="width:20%"></i></div><div class="score-row"><span>Performance</span><b>15 pts</b></div><div class="score-bar"><i style="width:15%"></i></div><div class="score-row"><span>Reliability + quality</span><b>15 pts</b></div><div class="score-bar"><i style="width:15%"></i></div></aside>
+        </div>
+        <div class="panel recent-panel"><div class="panel-heading"><div><div class="eyebrow">ACTIVITY</div><h3>Recent submissions</h3></div><button class="text-btn" id="refresh-submissions">Refresh ↻</button></div><div id="recent-submissions" class="empty-state">No submissions yet. Your first attempt will appear here.</div></div>
+      </section>
+
+      <section class="view" id="view-leaderboard">
+        <div class="page-title"><div class="eyebrow">COMPETITION RANKINGS</div><h1>Every point counts.</h1><p>Rankings are calculated from scores published by organizers.</p></div>
+        <div class="panel leaderboard-full"><div class="panel-heading"><div><div class="eyebrow">CURRENT STANDINGS</div><h3>Team leaderboard</h3></div><span class="tag">LIVE SCORES</span></div><div class="table-wrap"><table><thead><tr><th>RANK</th><th>TEAM</th><th>LEVEL</th><th>SCORE</th><th>STATUS</th></tr></thead><tbody id="leaderboard-body"></tbody></table></div></div>
+      </section>
+
+      <footer><span>SRM HACKATHON <b>·</b> API Arena engineering challenge</span><span>Level 3 JSON is evaluated automatically; other submissions require organizer review.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

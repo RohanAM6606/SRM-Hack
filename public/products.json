@@ -1,0 +1,44 @@
+[
+  {
+    "id": "p-1001",
+    "name": "Mechanical Keyboard",
+    "category": "accessories",
+    "price": 74.5,
+    "available": true
+  },
+  {
+    "id": "p-1002",
+    "name": "USB-C Hub",
+    "category": "accessories",
+    "price": 39.99,
+    "available": true
+  },
+  {
+    "id": "p-1003",
+    "name": "Monitor 27-inch",
+    "category": "displays",
+    "price": 249.0,
+    "available": false
+  },
+  {
+    "id": "p-1004",
+    "name": "Webcam HD",
+    "category": "accessories",
+    "price": 59.0,
+    "available": true
+  },
+  {
+    "id": "p-1005",
+    "name": "Laptop Stand",
+    "category": "workspace",
+    "price": 42.0,
+    "available": true
+  },
+  {
+    "id": "p-1006",
+    "name": "Monitor Arm",
+    "category": "workspace",
+    "price": 89.0,
+    "available": false
+  }
+]

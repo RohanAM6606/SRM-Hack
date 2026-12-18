@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>SRM Hackathon — Sign in</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <aside class="auth-panel auth-brand-panel">
+      <a class="brand" href="/"><span class="brand-mark">S</span><span>SRM <b>HACKATHON</b><small>API ARENA · 2026</small></span></a>
+      <div class="auth-brand-copy">
+        <div class="eyebrow">EVENT ACCESS</div>
+        <h1>Enter the arena.</h1>
+        <p>Sign in with your Team SRM Hackathon account to submit and track your work or manage the event.</p>
+      </div>
+      <div class="auth-highlights">
+        <div><strong>05</strong><span>Challenge levels</span></div>
+        <div><strong>01</strong><span>Live leaderboard</span></div>
+        <div><strong>24/7</strong><span>Event access</span></div>
+      </div>
+    </aside>
+
+    <main class="auth-panel auth-form-panel">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+        <button class="auth-tab active" data-auth-tab="participant" type="button">Participant</button>
+        <button class="auth-tab" data-auth-tab="organizer" type="button">Organizer</button>
+      </div>
+
+      <section class="auth-tab-panel active" data-auth-panel="participant">
+        <div class="auth-header">
+          <div class="eyebrow">PARTICIPANT</div>
+          <h2>Welcome back</h2>
+        </div>
+
+        <form id="participantLoginForm" class="auth-form">
+          <label>Email<input name="email" type="email" placeholder="you@example.com" required></label>
+          <label>Password<input name="password" type="password" placeholder="••••••••••" required></label>
+          <button class="btn primary" type="submit">Sign in to dashboard</button>
+          <div class="form-message" id="participantLoginMessage" aria-live="polite"></div>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <div class="auth-header small-space">
+          <div class="eyebrow">CREATE ACCOUNT</div>
+          <h3>Register your team</h3>
+        </div>
+
+        <form id="participantRegisterForm" class="auth-form compact-form">
+          <label>Full name<input name="displayName" type="text" placeholder="Your full name" required></label>
+          <label>Team name<input name="teamName" type="text" placeholder="Your team name" required></label>
+          <label>Email<input name="email" type="email" placeholder="team@example.com" required></label>
+          <label>Password<input name="password" type="password" placeholder="Minimum 10 characters" required></label>
+          <button class="btn ghost" type="submit">Create participant account</button>
+          <div class="form-message" id="participantRegisterMessage" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="auth-tab-panel" data-auth-panel="organizer">
+        <div class="auth-header">
+          <div class="eyebrow">ORGANIZER</div>
+          <h2>Event management access</h2>
+        </div>
+
+        <form id="organizerLoginForm" class="auth-form">
+          <label>Organizer email<input name="email" type="email" placeholder="organizer@example.com" required></label>
+          <label>Password<input name="password" type="password" placeholder="Your password" required></label>
+          <button class="btn primary" type="submit">Open organizer dashboard</button>
+          <div class="form-message" id="organizerLoginMessage" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "defaultThreshold": {
+    "request": "GET /api/v1/customers/top-spenders",
+    "response": {
+      "results": [
+        {
+          "customerId": "C101",
+          "totalTransactionValue": 15400.0,
+          "completedTransactionCount": 3
+        },
+        {
+          "customerId": "C108",
+          "totalTransactionValue": 12000.0,
+          "completedTransactionCount": 2
+        },
+        {
+          "customerId": "C104",
+          "totalTransactionValue": 10500.0,
+          "completedTransactionCount": 2
+        },
+        {
+          "customerId": "C106",
+          "totalTransactionValue": 10000.0,
+          "completedTransactionCount": 2
+        },
+        {
+          "customerId": "C112",
+          "totalTransactionValue": 10000.0,
+          "completedTransactionCount": 2
+        }
+      ],
+      "meta": {
+        "minTotal": 10000.0,
+        "resultCount": 5
+      }
+    }
+  },
+  "emptyResult": {
+    "request": "GET /api/v1/customers/top-spenders?minTotal=999999",
+    "response": {
+      "results": [],
+      "meta": {
+        "minTotal": 999999.0,
+        "resultCount": 0
+      }
+    }
+  }
+}

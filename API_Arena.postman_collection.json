@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "API Arena Local MVP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/health"
+      }
+    },
+    {
+      "name": "List Levels",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/levels"
+      }
+    },
+    {
+      "name": "Leaderboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/leaderboard"
+      }
+    },
+    {
+      "name": "List Submissions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/submissions"
+      }
+    },
+    {
+      "name": "Organizer Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"\",\"password\":\"\"}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/v1/auth/login"
+      }
+    },
+    {
+      "name": "Admin Overview",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/admin/overview"
+      }
+    },
+    {
+      "name": "Unlock Level 2",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"unlocked\":true}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/v1/admin/levels/2/unlock"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
